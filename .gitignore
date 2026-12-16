@@ -4,6 +4,15 @@
 # Log file
 *.log
 
+# Maven Build
+target/
+
+# Environment
+.env
+
+# Database credentials
+src/main/resources/db.properties
+
 # BlueJ files
 *.ctxt
 
