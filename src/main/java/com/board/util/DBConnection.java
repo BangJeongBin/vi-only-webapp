@@ -21,6 +21,15 @@ public class DBConnection {
         if (URL == null || USER == null || PASSWORD == null) {
             throw new SQLException(
                 "[ERR] DB 환경변수 오류 ==> /etc/vi-only-webapp/db.env"
+	    );
+    	}
+
+    	// Oracle JDBC Driver 명시적 로딩
+    	try {
+            Class.forName("oracle.jdbc.OracleDriver");
+    	} catch (ClassNotFoundException e) {
+            throw new SQLException(
+                "[ERR] Oracle JDBC Driver를 찾을 수 없습니다.", e
             );
         }
 
