@@ -66,3 +66,4 @@ INSERT INTO board_attachments (post_num, og_attach_name, attach_size)
 	1024
 );
 
+-- 2026.12.24 DB commit 완료
