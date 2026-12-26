@@ -7,8 +7,8 @@
 	<meta charset="UTF-8">
 	<title>VI Only Webapp</title>
 </head>
-<body>
-	<jsp:include page="./include/header.jsp" />
+<body class="text-center">
+	<jsp:include page="../../include/header.jsp" />
 
 	<main class="form-signin w-100 m-auto">
 		<form action="${pageContext.request.contextPath}/login" method="post">>

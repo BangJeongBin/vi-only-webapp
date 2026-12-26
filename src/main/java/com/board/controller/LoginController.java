@@ -23,7 +23,7 @@ public class LoginController extends HttpServlet {
     	protected void doGet(HttpServletRequest request, HttpServletResponse response) 
 	    	throws ServletException, IOException {
 
-		request.getRequestDispatcher("/WEB-INF/views/auth/login.jsp")
+		request.getRequestDispatcher("/views/auth/login.jsp")
 			.forward(request, response);
     	}
 
@@ -33,11 +33,11 @@ public class LoginController extends HttpServlet {
     	protected void doPost(HttpServletRequest request, HttpServletResponse response) 
 		throws ServletException, IOException {
 
-		equest.setCharacterEncoding("UTF-8");
+		request.setCharacterEncoding("UTF-8");
 		response.setContentType("text/html; charset=UTF-8");
 
         	String user_id = request.getParameter("user_id");
-        	String user_ps = request.getParameter("user_pw");
+        	String user_pw = request.getParameter("user_pw");
 
         	try {
             		UserDTO userDto = userService.login(user_id, user_pw);
@@ -48,15 +48,15 @@ public class LoginController extends HttpServlet {
 					"errorMessage", "아이디 또는 비밀번호가 올바르지 않습니다."
                 		);
 
-                		request.getRequestDispatcher("/WEB-INF/views/auth/login.jsp")
+                		request.getRequestDispatcher("/views/auth/login.jsp")
 					.forward(request, response);
                 		return;
             		}
 
             		HttpSession session = request.getSession();
 
-            		session.setAttribute("user_id", user.getUser_id());
-			session.setAttribute("user_name", user.getUser_name());
+            		session.setAttribute("user_id", userDto.getUser_id());
+			session.setAttribute("user_name", userDto.getUser_name());
 
             		// 로그인 성공
             		response.sendRedirect(request.getContextPath() + "/index.jsp");
