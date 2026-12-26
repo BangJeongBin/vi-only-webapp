@@ -10,6 +10,7 @@
 <body class="text-center">
 	<jsp:include page="../../include/header.jsp" />
 
+	<div class="container col-md-3">
 	<main class="form-signin w-100 m-auto">
 		<form action="${pageContext.request.contextPath}/login" method="post">>
 			<h1 class="h3 mb-3 fw-normal">Please sign in</h1>
@@ -31,6 +32,7 @@
 		<!-- 에러 메시지 -->
 		<p>${errorMessage}</p>
 	</main>
+	</div>
 
 </body>
 </html>
