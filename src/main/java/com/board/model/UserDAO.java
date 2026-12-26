@@ -32,10 +32,12 @@ public class UserDAO {
 					userDto.setUser_email(rs.getString(user_email));
 					userDto.setUser_role(rs.getString(user_role));
 					userDto.setUser_regDate(rs.getString(user_regDate));
+
+					return userDto;
                 		}
             		}
         	}
-        	return userDto;
+        	return null;
     	}
 
 
