@@ -8,6 +8,7 @@
     <title>VI Only Webapp</title>
 </head>
 <body>
+	<jsp:include page="./include/header.jsp" />
 
     <h1>VI Only Webapp</h1>
 
