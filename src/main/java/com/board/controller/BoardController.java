@@ -59,13 +59,18 @@ public class BoardController extends HttpServlet {
 	private void getList(HttpServletRequest request, HttpServletResponse response) 
 		throws ServletException, IOException {
 
-		// 게시글 리스트 조회 Service 호출
-		List<PostDTO> list = boardService.list();
+		try {
+			// 게시글 리스트 조회 Service 호출
+			List<PostDTO> list = boardService.list();
 
-		request.setAttribute("List", list);
+			request.setAttribute("List", list);
 
-		request.getRequestDispatcher("/views/board/boardList.jsp")
-			.forward(request, response);
+			request.getRequestDispatcher("/views/board/boardList.jsp")
+				.forward(request, response);
+
+		} catch (SQLException e) {
+			throw new ServletException("게시판 리스트 조회 중 오류가 발생했습니다.", e);
+        	}
 	}
 
 	// GET - 게시글 상세

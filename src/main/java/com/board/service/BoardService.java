@@ -11,7 +11,7 @@ public class BoardService {
     private final PostDAO postDao;
 
     public BoardService() {
-        this.postDAO = new PostDAO();
+        this.postDao = new PostDAO();
     }
 
 
