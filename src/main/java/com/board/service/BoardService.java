@@ -4,6 +4,7 @@ import com.board.model.PostDAO;
 import com.board.model.PostDTO;
 
 import java.sql.SQLException;
+import java.util.*;
 
 public class BoardService {
 
