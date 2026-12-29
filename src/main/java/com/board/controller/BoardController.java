@@ -1,7 +1,7 @@
 package com.board.controller;
 
-import com.board.model.UserDTO;
-import com.board.service.UserService;
+import com.board.model.PostDTO;
+import com.board.service.BoardService;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -16,7 +16,7 @@ import java.sql.SQLException;
 @WebServlet("/board/*")
 public class BoardController extends HttpServlet {
 
-	private final UserService userService = new UserService();
+	private final BoardService boardService = new BoardService();
 
     	// GET 요청 처리
     	@Override
@@ -57,6 +57,11 @@ public class BoardController extends HttpServlet {
 	// GET - 게시판 리스트
 	private void getList(HttpServletRequest request, HttpServletResponse response) 
 		throws ServletException, IOException {
+
+		// 게시글 리스트 조회 Service 호출
+		List<PostDto> list = boardService.findAll();
+
+		request.setAttribute("List", list);
 
 		request.getRequestDispatcher("/views/board/boardList.jsp")
 			.forward(request, response);
