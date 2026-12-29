@@ -1,6 +1,11 @@
 <%@ page contentType="text/html; charset=UTF-8"
          pageEncoding="UTF-8" %>
 
+<%@page import="com.board.model.PostDTO"%>
+<%	// 게시글 리스트 호출
+	List<PostDTO> list = (List<PostDTO>)request.getAttribute("List");
+%>
+
 <jsp:include page="../../include/header.jsp" />
 
 <div class="container col-md-6">
@@ -9,21 +14,40 @@
 	<table class="table table-hover">
 		<thead>
 			<tr>
+				<th scope="col" class="text-center">No.</th>
 				<th scope="col" class="text-center">제목</th>
-				<th scope="col" class="text-center">글쓴이</th>
+				<th scope="col" class="text-center">작성자</th>
 				<th scope="col" class="text-center">작성일</th>
-				<th scope="col" class="text-center">조회수</th>
 			</tr>
 		</thead>
 		<tbody>
-			<tr>
-				<td style="width: 60%">
-					<a class="text-reset" href="#">게시글 제목</a>
-				</td>
-				<td style="width: 10%" class="text-center">리스트</td>
-				<td style="width: 20%" class="text-center">리스트</td>
-				<td style="width: 10%" class="text-center">리스트</td>
-			</tr>
+
+		<%
+			if (list.size() != 0) {
+				for (PostDTO post : list) {
+		%>			
+					<tr>
+						<td style="width: 10%" class="text-center">
+							<%= post.getpost_num() %></td>
+						<td style="width: 50%" class="text-center">
+							<a href="<%= request.getContextPath() %>/content?num=<%= post.getPost_num() %>">
+								<%= post.getPost_title() %></a></td>
+						<td style="width: 20%" class="text-center">
+							<%= post.getUser_id() %></td>
+						<td style="width: 20%" class="text-center">
+							<%= post.getPost_regDate().substring(0, 10) %></td>
+					</tr>
+		<%		}
+			} else {
+				// 게시물이 없는 경우
+		%>		
+				<tr>
+					<td class="text-center">
+						<h3>작성된 게시물이 없습니다.</h3>
+					</td>
+				</tr>
+		<%	} %>
+
 		</tbody>
 	</table>
 

@@ -9,7 +9,7 @@ public class BoardService {
 
     private final PostDAO postDao;
 
-    public PostService() {
+    public BoardService() {
         this.postDAO = new PostDAO();
     }
 
@@ -18,9 +18,9 @@ public class BoardService {
     public List<PostDTO> list() throws SQLException {
 
 	// 게시글 리스트 조회
-	List<PostDTO> list = postDao.find1All();
+	List<PostDTO> postList = postDao.findAll();
 
-        return list;
+        return postList;
     }
 }
 

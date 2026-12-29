@@ -59,7 +59,7 @@ public class BoardController extends HttpServlet {
 		throws ServletException, IOException {
 
 		// 게시글 리스트 조회 Service 호출
-		List<PostDto> list = boardService.findAll();
+		List<PostDTO> list = boardService.list();
 
 		request.setAttribute("List", list);
 
