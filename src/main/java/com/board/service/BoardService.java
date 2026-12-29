@@ -1,0 +1,26 @@
+package com.board.service;
+
+import com.board.model.PostDAO;
+import com.board.model.PostDTO;
+
+import java.sql.SQLException;
+
+public class BoardService {
+
+    private final PostDAO postDao;
+
+    public PostService() {
+        this.postDAO = new PostDAO();
+    }
+
+
+    // 게시판 리스트
+    public List<PostDTO> list() throws SQLException {
+
+	// 게시글 리스트 조회
+	List<PostDTO> list = postDao.find1All();
+
+        return list;
+    }
+}
+
