@@ -24,6 +24,10 @@ public class BoardController extends HttpServlet {
     	protected void doGet(HttpServletRequest request, HttpServletResponse response) 
 	    	throws ServletException, IOException {
 
+		// UTF-8 인코딩 처리
+		request.setCharacterEncoding("UTF-8");
+		response.setCharacterEncoding("UTF-8");
+
 		String path = request.getPathInfo();
 
 		// 게시판 리스트
@@ -40,7 +44,11 @@ public class BoardController extends HttpServlet {
     	@Override
     	protected void doPost(HttpServletRequest request, HttpServletResponse response) 
 	    	throws ServletException, IOException {
-		
+
+		// UTF-8 인코딩 처리
+		request.setCharacterEncoding("UTF-8");
+		response.setCharacterEncoding("UTF-8");
+
 		String path = request.getPathInfo();
 
                 // 게시글 작성
