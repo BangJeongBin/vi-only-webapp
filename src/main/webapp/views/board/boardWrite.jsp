@@ -12,7 +12,7 @@
 
 <div class="container col-md-6">
 
-	<form method="post" action="<%= request.getContextPath() %>/board/write">
+	<form method="post" action="<%= request.getContextPath() %>/board/writeOk">
 		<div class="row g-3">
 			<div class="col-md-6">
 				<label class="form-label small fw-semibold" for="cf-name">작성자</label>

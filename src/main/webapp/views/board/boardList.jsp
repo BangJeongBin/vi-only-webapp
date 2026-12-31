@@ -71,7 +71,7 @@
 
 
 	<!-- 글쓰기 버튼 -->
-	<form action="#" method="post">
+	<form method="get" action="<%= request.getContextPath() %>/board/write">
 		<input type="hidden" name="user_id" value="0">
 		<button type="submit" class="btn btn-secondary mb-3">글쓰기</button>
 	</form>
