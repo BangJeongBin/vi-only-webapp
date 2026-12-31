@@ -12,7 +12,7 @@
 
 <div class="container col-md-6">
 
-	<form method="post" action="<%= request.getContextPath() %>/board/writeOk" class="needs-validation">
+	<form method="post" action="<%= request.getContextPath() %>/board/writeOk" class="needs-validation" novalidate>
 		<div class="row g-3">
 			<div class="col-md-3 offset-md-2">
 				<label class="form-label small fw-semibold" for="user_id">작성자</label>

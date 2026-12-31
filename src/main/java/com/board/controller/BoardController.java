@@ -107,8 +107,42 @@ public class BoardController extends HttpServlet {
 	// POST - 게시글 작성
 	private void postWriteOk(HttpServletRequest request, HttpServletResponse response) 
 		throws ServletException, IOException {
+		
+		try {
+			String user_id = request.getParameter("user_id").trim();
+			String post_title = request.getParameter("post_title").trim();
+			String post_content = request.getParameter("post_content");
+			String post_pw = request.getParameter("post_pw").trim();
 
+			// 입력값 DTO 객체에 저장
+			PostDTO postDto = new PostDTO();
+
+			postDto.setUser_id(user_id);
+			postDto.setPost_title(post_title);
+			postDto.setPost_content(post_content);
+			postDto.setPost_pw(post_pw);
+
+			// 게시글 추가 Service 호출
+			int result = boardService.writeOk(postDto);
+
+			PrintWriter out = response.getWriter();
+
+			if (result > 0) {
+				out.println("<script>");
+			 	out.println("alert('게시글 작성 성공')");
+			 	out.println("location.href='" + request.getContextPath() + "/list';");
+			 	out.println("</script>");
+			} else {
+				out.println("<script>");
+				out.println("alert('게시글 작성 실패. 관리자에게 문의하세요.')");
+				out.println("history.back()");
+				out.println("</script>");
+			}
+		} catch (SQLException e) {
+			throw new ServletException("게시판 리스트 조회 중 오류가 발생했습니다.", e);
+		}
 	}
+
 	// POST - 게시글 삭제
 	private void postDelete(HttpServletRequest request, HttpServletResponse response) 
 		throws ServletException, IOException {
