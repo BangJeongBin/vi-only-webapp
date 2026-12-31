@@ -37,6 +37,10 @@ public class BoardController extends HttpServlet {
 		// 게시글 상세
 		} else if ("/detail".equals(path)) {
 			getDetail(request, response);
+
+		// 게시글 작성
+		} else if ("/write".equals(path)) {
+			getWrite(request, response);
 		}
 	}
 
@@ -52,8 +56,8 @@ public class BoardController extends HttpServlet {
 		String path = request.getPathInfo();
 
                 // 게시글 작성
-                if ("/write".equals(path)) {
-                        postWrite(request, response);
+                if ("/writeOk".equals(path)) {
+                        postWriteOk(request, response);
 
                 // 게시글 삭제
                 } else if ("/delete".equals(path)) {
@@ -85,11 +89,28 @@ public class BoardController extends HttpServlet {
 	private void getDetail(HttpServletRequest request, HttpServletResponse response) 
 		throws ServletException, IOException {
 
+		// 단순한 페이지 이동
+		try {
+			String user_id = request.getParameter("user_id").trim();
+
+			request.setAttribute("UserId", user_id)
+			request.getRequestDispatcher("/views/board/boardWrite.jsp")
+				.forward(request, response);
+
+		} catch (SQLException e) {
+			throw new ServletException("게시판 작성 페이지 이동 중 오류 발생", e);
+		}
+	}
+
+	// GET - 게시글 작성
+	private void getWrite(HttpServletRequest request, HttpServletResponse response) 
+		throws ServletException, IOException {
+
 	}
 
 
 	// POST - 게시글 작성
-	private void postWrite(HttpServletRequest request, HttpServletResponse response) 
+	private void postWriteOk(HttpServletRequest request, HttpServletResponse response) 
 		throws ServletException, IOException {
 
 	}
