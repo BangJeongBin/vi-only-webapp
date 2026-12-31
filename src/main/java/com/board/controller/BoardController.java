@@ -89,23 +89,18 @@ public class BoardController extends HttpServlet {
 	private void getDetail(HttpServletRequest request, HttpServletResponse response) 
 		throws ServletException, IOException {
 
-		// 단순한 페이지 이동
-		try {
-			String user_id = request.getParameter("user_id").trim();
-
-			request.setAttribute("UserId", user_id)
-			request.getRequestDispatcher("/views/board/boardWrite.jsp")
-				.forward(request, response);
-
-		} catch (SQLException e) {
-			throw new ServletException("게시판 작성 페이지 이동 중 오류 발생", e);
-		}
 	}
 
 	// GET - 게시글 작성
 	private void getWrite(HttpServletRequest request, HttpServletResponse response) 
 		throws ServletException, IOException {
 
+		// 단순한 페이지 이동
+                String user_id = request.getParameter("user_id").trim();
+
+                request.setAttribute("userId", user_id);
+                request.getRequestDispatcher("/views/board/boardWrite.jsp")
+                        .forward(request, response);
 	}
 
 
