@@ -24,7 +24,7 @@ public class BoardService {
 	}
 
 	// 게시글 삽입
-	public int WriteOk(PostDTO postDto) throws SQLException {
+	public int writeOk(PostDTO postDto) throws SQLException {
 
 		// 게시글 삽입
 		int result = postDao.insertPost(postDto);

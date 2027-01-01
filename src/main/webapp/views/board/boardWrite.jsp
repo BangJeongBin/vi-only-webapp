@@ -17,7 +17,7 @@
 			<div class="col-md-3 offset-md-2">
 				<label class="form-label small fw-semibold" for="user_id">작성자</label>
 				<%--  <input type="text" class="form-control form-control-hw" id="user_id" name="user_id" value="<%= userId %>" readonly> --%>
-				<input type="text" class="form-control form-control-hw" id="user_id" name="user_id" value="userId" readonly>
+				<input type="text" class="form-control form-control-hw" id="user_id" name="user_id" value="user01" readonly>
               		</div>
 
 			<div class="col-md-3 offset-md-2">
