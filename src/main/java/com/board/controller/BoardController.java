@@ -27,7 +27,7 @@ public class BoardController extends HttpServlet {
 
 		// UTF-8 인코딩 처리
 		request.setCharacterEncoding("UTF-8");
-		response.setCharacterEncoding("UTF-8");
+		response.setContentType("text/html; charset=UTF-8");
 
 		String path = request.getPathInfo();
 
@@ -52,7 +52,7 @@ public class BoardController extends HttpServlet {
 
 		// UTF-8 인코딩 처리
 		request.setCharacterEncoding("UTF-8");
-		response.setCharacterEncoding("UTF-8");
+		response.setContentType("text/html; charset=UTF-8");
 
 		String path = request.getPathInfo();
 
