@@ -36,7 +36,7 @@ public class BoardController extends HttpServlet {
 			getList(request, response);
 
 		// 게시글 상세
-		} else if ("/detail".equals(path)) {
+		} else if ("/content".equals(path)) {
 			getDetail(request, response);
 
 		// 게시글 작성
@@ -87,7 +87,7 @@ public class BoardController extends HttpServlet {
 	}
 
 	// GET - 게시글 상세
-	private void getDetail(HttpServletRequest request, HttpServletResponse response) 
+	private void getContent(HttpServletRequest request, HttpServletResponse response) 
 		throws ServletException, IOException {
 
 	}

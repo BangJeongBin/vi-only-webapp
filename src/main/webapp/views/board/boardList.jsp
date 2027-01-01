@@ -32,7 +32,7 @@
 						<td style="width: 10%" class="text-center">
 							<%= post.getPost_num() %></td>
 						<td style="width: 50%" class="text-center">
-							<a href="<%= request.getContextPath() %>/content?num=<%= post.getPost_num() %>">
+							<a href="<%= request.getContextPath() %>/board/content?num=<%= post.getPost_num() %>">
 								<%= post.getPost_title() %></a></td>
 						<td style="width: 20%" class="text-center">
 							<%= post.getUser_id() %></td>
