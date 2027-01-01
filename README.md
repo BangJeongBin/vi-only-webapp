@@ -6,7 +6,8 @@ git commit success!!
 
 ### Bransh 명세
 - [x] feature/board-list
-- [ ] feature/board-write
+- [x] feature/board-write
+- [ ] feature/board-content
 
 ### Technical Debt
 - [ ] 파일 업로드
