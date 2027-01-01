@@ -20,7 +20,7 @@ public class PostDAO {
 
 	        try (
 			Connection conn = DBConnection.getConnection();
-            		PreparedStatement pstmt = conn.prepareStatement(sql)
+            		PreparedStatement pstmt = conn.prepareStatement(sql);
 	        ) {
 			
 			try (ResultSet rs = pstmt.executeQuery()) {
@@ -40,6 +40,30 @@ public class PostDAO {
         	}
         	return list;
     	}
+
+
+	// 게시글 삽입
+	public int insertPost(PostDTO postDto) throws SQLException {
+		
+		int result = 0;
+
+		String sql = "INSERT INTO board_posts (user_id, post_title, post_content, post_pw) VALUES (?, ?, ?, ?)";
+
+		try (
+			Connection conn = DBConnection.getConnection();
+            		PreparedStatement pstmt = conn.prepareStatement(sql);
+
+			pstmt.setString(1, postDto.getUser_id());
+			pstmt.setString(2, postDto.getPost_title());
+			pstmt.setString(3, postDto.getPost_content());
+			pstmt.setString(4, postDto.getPost_pw());
+		) {
+			try (ResultSet rs = pstmt.executeQuery()) {
+				result = pstmt.executeUpdate();
+			}
+		}
+		return result;
+	}
 
 }
 
