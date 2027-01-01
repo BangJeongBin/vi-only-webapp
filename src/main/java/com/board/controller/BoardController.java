@@ -37,7 +37,7 @@ public class BoardController extends HttpServlet {
 
 		// 게시글 상세
 		} else if ("/content".equals(path)) {
-			getDetail(request, response);
+			getContent(request, response);
 
 		// 게시글 작성
 		} else if ("/write".equals(path)) {
@@ -90,6 +90,20 @@ public class BoardController extends HttpServlet {
 	private void getContent(HttpServletRequest request, HttpServletResponse response) 
 		throws ServletException, IOException {
 
+                int post_num = Integer.parseInt(request.getParameter("num").trim());
+
+		try {
+			// 글번호로 게시글 조회
+			PostDTO content = boardService.content(post_num);
+
+			request.setAttribute("Content", content);
+
+			request.getRequestDispatcher("/views/board/boardContent.jsp")
+				.forward(request, response);
+
+		} catch (SQLException e) {
+			throw new ServletException("게시판 본문 조회 중 오류가 발생했습니다.", e);
+		}
 	}
 
 	// GET - 게시글 작성
