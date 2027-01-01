@@ -131,8 +131,7 @@ public class BoardController extends HttpServlet {
 			if (result > 0) {
 				out.println("<script>");
 			 	out.println("alert('게시글 작성 성공')");
-			 	//out.println("location.href='" + request.getContextPath() + "/list';");
-				out.println("location.href='/list'");
+			 	out.println("location.href='" + request.getContextPath() + "/board/list'");
 			 	out.println("</script>");
 			} else {
 				out.println("<script>");
